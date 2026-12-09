@@ -26,11 +26,14 @@
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vue-tsc": "3.3.14",
-    "wrangler": "4.167.0"
+    "wrangler": "4.172.1"
   },
   "overrides": {
     "archiver@8.0.0": {
       "readdir-glob": "4.0.0"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.1.5"
     }
   }
 }

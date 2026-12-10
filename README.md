@@ -1,8 +1,8 @@
 # PETPET 大型寵物服務網
 
-六角學院第八週切版作業，使用 Nuxt 4、Vue 3、TypeScript 與 Tailwind CSS 4。
+六角學院切版直播班第八週作業。使用 Nuxt 4、Vue 3、TypeScript 和 Tailwind CSS 4 製作寵物服務示範網站。
 
-[正式網站](https://hex-petpet.piafyoyo06.workers.dev/) · [Adobe XD 設計稿](https://xd.adobe.com/view/2c355bc0-1368-4995-b20d-9882992c75b0-7966/screen/69b72d39-0e8e-4849-96a2-617108c70de1/) · [課程素材](https://github.com/hexschool/2022-web-layout-training/tree/main/week8-petpet)
+[線上展示](https://hex-petpet.piafyoyo06.workers.dev/) · [Adobe XD 設計稿](https://xd.adobe.com/view/2c355bc0-1368-4995-b20d-9882992c75b0-7966/screen/69b72d39-0e8e-4849-96a2-617108c70de1/) · [課程素材](https://github.com/hexschool/2022-web-layout-training/tree/main/week8-petpet)
 
 ## 本機開發
 
@@ -15,7 +15,7 @@ npm run dev
 
 `npm run verify` 會檢查型別並建置 Worker。建置完成後可用 `npm run preview` 預覽。
 
-## 主要頁面
+## 頁面與流程
 
 - 服務搜尋 `/services`
 - 保姆詳情與預約 `/sitters/good-home`
@@ -27,4 +27,4 @@ npm run dev
 
 ## 部署
 
-推送 `main` 後，Cloudflare Workers Builds 會檢查型別、建置並部署。也可在完成建置後執行 `npm run deploy` 手動部署。
+GitHub Actions 會驗證推送到 `main` 的提交，以及以 `main` 為目標的 Pull Request。 推送 `main` 後，Cloudflare Workers Builds 會檢查型別、建置並部署。也可在完成建置後執行 `npm run deploy` 手動部署。

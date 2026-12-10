@@ -32,7 +32,7 @@ useHead({ title: computed(() => sitter.value?.name ?? '寵物保姆') })
 
 <template>
   <div v-if="sitter" class="site-container pt-1 pb-15 tablet:pt-[60px] tablet:pb-[60px] desktop:grid desktop:grid-cols-2 desktop:items-start desktop:gap-x-gutter desktop:py-section">
-    <div class="grid gap-y-10 tablet:grid-cols-[3fr_2fr] tablet:items-start tablet:gap-x-gutter desktop:contents">
+    <div class="grid gap-y-10 tablet:grid-cols-[13fr_9fr] tablet:items-start tablet:gap-x-gutter desktop:contents">
       <SitterGallery :photos="photos" :name="sitter.name" class="tablet:col-start-2 tablet:row-start-1" />
       <section class="sitter-summary tablet:col-start-1 tablet:row-start-1 desktop:row-end-3">
         <div class="flex flex-wrap items-center gap-3">
@@ -41,7 +41,7 @@ useHead({ title: computed(() => sitter.value?.name ?? '寵物保姆') })
         </div>
         <p class="mt-4 text-label font-bold desktop:text-lead">給予毛孩最舒適的環境是我們的職責！</p>
         <p class="mt-2">已提供 {{ sitter.orders ?? 0 }} 筆服務、並獲得 {{ sitter.reviews ?? 0 }} 個評價</p>
-        <div class="mt-7 desktop:mt-[60px]">
+        <div class="mt-7 tablet:mt-8 desktop:mt-[60px]">
           <h2 class="text-label font-bold">服務內容</h2>
           <ul v-if="isGoodHome" class="mt-3 space-y-2">
             <li>寄宿 NT$ 450 /晚</li>
@@ -59,7 +59,7 @@ useHead({ title: computed(() => sitter.value?.name ?? '寵物保姆') })
             服務區域：{{ sitter.city }} 全區
           </p>
         </div>
-        <div class="mt-7 grid max-w-[445px] grid-cols-2 gap-4 tablet:gap-gutter desktop:mt-[60px] desktop:grid-cols-[160px_1fr]">
+        <div class="mt-7 grid max-w-[445px] grid-cols-2 gap-4 tablet:max-w-[330px] tablet:gap-gutter desktop:mt-[60px] desktop:max-w-[445px] desktop:grid-cols-[160px_1fr]">
           <a href="mailto:petpet@petmail.com" class="button button-outline text-label">聯繫</a>
           <button type="button" class="button button-primary text-label disabled:opacity-60" :disabled="!ready" @click="open(sitter, undefined, $event.currentTarget)">立刻預約</button>
         </div>
@@ -67,8 +67,8 @@ useHead({ title: computed(() => sitter.value?.name ?? '寵物保姆') })
     </div>
 
     <div class="mt-12 grid gap-y-7 tablet:mt-16 tablet:gap-16 desktop:col-start-2 desktop:row-start-2 desktop:mt-[188px] desktop:gap-section">
-      <section v-if="isGoodHome" class="grid gap-7 tablet:max-w-[390px] tablet:gap-8 desktop:max-w-none desktop:gap-[44px]">
-        <div v-for="detail in details" :key="detail.title">
+      <section v-if="isGoodHome" class="grid gap-7 tablet:-mb-7 tablet:max-w-[390px] tablet:gap-8 desktop:-mb-6 desktop:max-w-none desktop:gap-[44px]">
+        <div v-for="detail in details" :key="detail.title" class="tablet:first:pb-7">
           <h2 class="text-lead font-bold">{{ detail.title }}</h2>
           <p class="mt-2 whitespace-pre-line desktop:text-label">{{ detail.body }}</p>
         </div>

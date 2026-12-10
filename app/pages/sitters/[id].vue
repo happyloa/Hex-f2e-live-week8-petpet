@@ -74,12 +74,12 @@ useHead({ title: computed(() => sitter.value?.name ?? '寵物保姆') })
         </div>
       </section>
       <SitterReviews v-if="isGoodHome" :total="sitter.reviews ?? 0" />
-      <section :class="{ 'max-tablet:mt-5': isGoodHome }">
+      <section :class="{ 'max-tablet:mt-5 tablet:mt-px desktop:mt-1': isGoodHome }">
         <h2 class="text-subheading font-bold">
           其他 <NuxtLink :to="{ path: '/services', query: { city: sitter.city } }" class="text-action underline">{{ sitter.city }}</NuxtLink>{{ ' ' }}
           <NuxtLink to="/services" class="text-action underline">寄宿</NuxtLink> 的寵物保姆
         </h2>
-        <ul v-reveal class="mt-5 grid grid-cols-2 gap-x-[15px] gap-y-3 max-tablet:[&_article]:min-h-[297px] tablet:grid-cols-3 tablet:gap-4 tablet:gap-x-gutter desktop:gap-2">
+        <ul v-reveal class="mt-5 grid grid-cols-2 gap-x-[15px] gap-y-3 max-tablet:[&_article]:min-h-[297px] tablet:mt-6 tablet:grid-cols-3 tablet:gap-y-[18px] tablet:gap-x-gutter desktop:gap-x-1.5 desktop:gap-y-2">
           <li v-for="item in related" :key="item.id">
             <SitterCard :sitter="item" compact class="h-full" />
           </li>

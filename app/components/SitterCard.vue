@@ -15,7 +15,7 @@ function book(event: MouseEvent) {
     <NuxtLink :to="'/sitters/' + sitter.id" class="block" :aria-label="'查看' + sitter.name">
       <img :src="asset(sitter.image)" alt="" loading="lazy" class="h-32 w-full object-cover transition-opacity hover:opacity-90">
     </NuxtLink>
-    <div class="min-h-[120px] flex-1 px-3 pt-2.5 tablet:px-4">
+    <div class="min-h-[120px] flex-1 px-3 pt-2.5" :class="compact ? 'desktop:min-h-[127px]' : 'tablet:px-4'">
       <h3><NuxtLink :to="'/sitters/' + sitter.id" class="hover:underline">{{ sitter.name }}</NuxtLink></h3>
       <StarRating class="text-label" />
       <p class="pb-2 text-sm">{{ serviceSummary(sitter) }}</p>

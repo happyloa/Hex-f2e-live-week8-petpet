@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-`npm run typecheck` 檢查型別，`npm run build` 建置 Worker，`npm run preview` 預覽建置結果。
+`npm run verify` 會檢查型別並建置 Worker。建置完成後可用 `npm run preview` 預覽。
 
 ## 主要頁面
 

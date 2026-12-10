@@ -31,7 +31,7 @@ function requestHelp() {
       <p v-if="sent" class="mt-2" role="status">已完成表單示範。聯絡 PETPET 可使用下方電子郵件。</p>
     </div>
   </section>
-  <footer class="site-container pt-[11px] pb-3 tablet:pb-[30px] tablet:pt-16">
+  <footer class="site-container pt-[11px] pb-3 tablet:pb-7 tablet:pt-[65px]">
     <div class="grid grid-cols-4 gap-gutter">
       <div class="col-span-4 tablet:col-span-1">
         <NuxtLink to="/" class="logo" aria-label="PETPET 首頁"><span aria-hidden="true">PETPET</span></NuxtLink>
@@ -67,7 +67,7 @@ function requestHelp() {
         <a class="mt-8 inline-block hover:underline" href="mailto:petpet@petmail.com">petpet@petmail.com</a>
       </div>
     </div>
-    <div class="flex items-end justify-between tablet:mt-[108px]">
+    <div class="flex items-end justify-between tablet:mt-28">
       <a href="tel:+88671234567" class="hidden items-center gap-2 text-label tablet:flex">
         <AppIcon name="phone" /> 07-123-4567
       </a>

@@ -31,7 +31,7 @@ useHead({ title: computed(() => sitter.value?.name ?? '寵物保姆') })
 </script>
 
 <template>
-  <div v-if="sitter" class="site-container pt-1 pb-15 tablet:pt-[60px] tablet:pb-[60px] desktop:grid desktop:grid-cols-2 desktop:items-start desktop:gap-x-gutter desktop:py-section">
+  <div v-if="sitter" class="site-container pt-1 pb-15 tablet:pt-[60px] tablet:pb-[62px] desktop:grid desktop:grid-cols-2 desktop:items-start desktop:gap-x-gutter desktop:py-section">
     <div class="grid gap-y-10 tablet:grid-cols-[13fr_9fr] tablet:items-start tablet:gap-x-gutter desktop:contents">
       <SitterGallery :photos="photos" :name="sitter.name" class="tablet:col-start-2 tablet:row-start-1" />
       <section class="sitter-summary tablet:col-start-1 tablet:row-start-1 desktop:row-end-3">

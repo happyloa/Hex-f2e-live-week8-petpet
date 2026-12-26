@@ -15,26 +15,26 @@
     "verify": "npm run typecheck && npm run build"
   },
   "dependencies": {
-    "@fontsource-variable/noto-sans-tc": "5.3.1",
-    "@fontsource-variable/roboto": "5.3.0",
+    "@fontsource-variable/noto-sans-tc": "5.3.2",
+    "@fontsource-variable/roboto": "5.3.1",
     "@vuepic/vue-datepicker": "14.1.0",
-    "nuxt": "4.7.0",
-    "vue": "3.5.46",
-    "vue-router": "5.5.1"
+    "nuxt": "4.7.1",
+    "vue": "3.5.48",
+    "vue-router": "5.7.6"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "vue-tsc": "3.3.14",
-    "wrangler": "4.172.1"
+    "vue-tsc": "3.4.4",
+    "wrangler": "4.177.0"
   },
   "overrides": {
     "archiver@8.0.0": {
       "readdir-glob": "4.0.0"
     },
     "@mapbox/node-pre-gyp": {
-      "tar": "^8.1.5"
+      "tar": "8.1.12"
     }
   }
 }

@@ -10,12 +10,27 @@ function syncMobileMenu(event: MediaQueryListEvent) {
   if (event.matches) menuOpen.value = false
 }
 
+function closeMemberMenu(event: PointerEvent) {
+  if (memberMenu.value?.open && !memberMenu.value.contains(event.target as Node)) memberMenu.value.open = false
+}
+
+// 在 document 監聽，因為 WebKit 點按鈕後焦點不在頁首內。
+function closeOnEscape(event: KeyboardEvent) {
+  if (event.key === 'Escape') closeMenu()
+}
+
 onMounted(() => {
   tabletViewport = window.matchMedia('(min-width: 48rem)')
   tabletViewport.addEventListener('change', syncMobileMenu)
+  document.addEventListener('pointerdown', closeMemberMenu)
+  document.addEventListener('keydown', closeOnEscape)
 })
 
-onUnmounted(() => tabletViewport?.removeEventListener('change', syncMobileMenu))
+onUnmounted(() => {
+  tabletViewport?.removeEventListener('change', syncMobileMenu)
+  document.removeEventListener('pointerdown', closeMemberMenu)
+  document.removeEventListener('keydown', closeOnEscape)
+})
 
 watch(() => route.fullPath, () => {
   menuOpen.value = false
@@ -34,40 +49,59 @@ function closeMenu() {
 </script>
 
 <template>
-  <header class="sticky top-0 z-20 h-[62px] bg-white tablet:h-16" @keydown.esc="closeMenu">
+  <header class="sticky top-0 z-20 h-header bg-white">
     <div class="site-container flex h-full items-center justify-center tablet:justify-between">
-      <NuxtLink to="/" class="logo -translate-y-1 tablet:translate-y-0" aria-label="PETPET 首頁"><span aria-hidden="true">PETPET</span></NuxtLink>
+      <SiteLogo />
       <nav class="hidden items-center gap-10 tablet:flex" aria-label="主選單">
-        <NuxtLink to="/services" class="hover:text-action">預約服務</NuxtLink>
-        <NuxtLink to="/info/join" active-class="text-action-text" class="hover:text-action">成為寵物保姆</NuxtLink>
-        <NuxtLink v-if="!isSignedIn" to="/login" class="hover:text-action">登入</NuxtLink>
+        <NuxtLink to="/services" class="transition-colors hover:text-action">預約服務</NuxtLink>
+        <NuxtLink to="/info/join" active-class="text-action-text" class="transition-colors hover:text-action">成為寵物保姆</NuxtLink>
+        <NuxtLink v-if="!isSignedIn" to="/login" class="transition-colors hover:text-action">登入</NuxtLink>
         <details v-else ref="memberMenu" class="group relative">
-          <summary class="flex cursor-pointer list-none items-center gap-1">
+          <summary class="flex cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden">
             Hi, {{ profile.name }}
-            <AppIcon name="down" class="size-4 group-open:rotate-180" />
+            <AppIcon name="down" class="group-open:rotate-180" />
           </summary>
-          <div class="absolute top-[44px] right-0 z-30 grid w-48 gap-1 rounded-ui border border-field bg-white py-2 text-base shadow-sm">
-            <NuxtLink to="/member" class="px-5 py-1 hover:bg-panel">會員資料</NuxtLink>
-            <NuxtLink to="/member?tab=reservations#reservations" class="px-5 py-1 hover:bg-panel">預約查詢</NuxtLink>
+          <div class="absolute top-11 -right-[39px] z-30 w-48 rounded-b-ui border border-black/13 bg-white pt-[7px] pb-2 desktop:right-0 *:block *:px-[19px] *:py-1 *:hover:bg-panel">
+            <NuxtLink to="/member" :class="{ 'bg-panel': route.path === '/member' && !route.query.tab }">會員資料</NuxtLink>
+            <NuxtLink to="/member?tab=reservations#reservations" :class="{ 'bg-panel': route.query.tab === 'reservations' }">預約查詢</NuxtLink>
             <!-- XD 未提供歷史預約畫板。 -->
-            <NuxtLink to="/info/history" class="px-5 py-1 hover:bg-panel">歷史預約</NuxtLink>
+            <NuxtLink to="/info/history">歷史預約</NuxtLink>
             <!-- XD 僅提供切換保姆帳號入口，使用預留頁面。 -->
-            <NuxtLink to="/info/sitter-account" class="mt-1 border-t border-field px-5 pt-2 text-action">切換保姆帳號</NuxtLink>
+            <NuxtLink to="/info/sitter-account" class="mt-[5px] border-t border-black/13 pt-2 text-action">切換保姆帳號</NuxtLink>
+            <button type="button" class="w-full text-left" @click="signOut">登出</button>
           </div>
         </details>
       </nav>
-      <button ref="mobileMenu" type="button" class="absolute right-[15px] grid size-11 place-items-center text-logo tablet:hidden"
+      <button ref="mobileMenu" type="button" class="absolute right-[15px] text-logo tablet:hidden"
         :aria-label="menuOpen ? '關閉選單' : '開啟選單'" aria-controls="mobile-navigation" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen">
-        <AppIcon :name="menuOpen ? 'close' : 'menu'" class="size-10" />
+        <AppIcon :name="menuOpen ? 'close' : 'menu'" class="block size-12" />
       </button>
     </div>
-    <nav v-show="menuOpen" id="mobile-navigation" :data-open="menuOpen || undefined" aria-label="手機選單"
-      class="absolute top-full left-0 grid w-full h-[calc(100dvh-62px)] auto-rows-min overflow-y-auto bg-white text-center tablet:hidden">
-      <NuxtLink to="/services" class="border-b border-field py-3 text-label" @click="menuOpen = false">預約服務</NuxtLink>
-      <NuxtLink to="/info/join" active-class="text-action-text" class="border-b border-field py-3 text-label" @click="menuOpen = false">成為寵物保姆</NuxtLink>
-      <NuxtLink :to="isSignedIn ? '/member' : '/login'" class="border-b border-field py-3 text-label" @click="menuOpen = false">{{ isSignedIn ? '會員資料' : '登入' }}</NuxtLink>
-      <NuxtLink v-if="isSignedIn" to="/member?tab=reservations#reservations" class="border-b border-field py-3 text-label" @click="menuOpen = false">預約查詢</NuxtLink>
-      <button v-if="isSignedIn" type="button" class="border-b border-field py-3 text-label text-action" @click="signOut">登出</button>
-    </nav>
+    <Transition name="menu">
+      <nav v-if="menuOpen" id="mobile-navigation" aria-label="手機選單" class="mobile-navigation tablet:hidden" @click.self="closeMenu">
+        <NuxtLink to="/services" @click="menuOpen = false">預約服務</NuxtLink>
+        <NuxtLink to="/info/join" active-class="text-action-text" @click="menuOpen = false">成為寵物保姆</NuxtLink>
+        <NuxtLink :to="isSignedIn ? '/member' : '/login'" @click="menuOpen = false">{{ isSignedIn ? '會員資料' : '登入' }}</NuxtLink>
+        <template v-if="isSignedIn">
+          <NuxtLink to="/member?tab=reservations#reservations" @click="menuOpen = false">預約查詢</NuxtLink>
+          <button type="button" class="text-action" @click="signOut">登出</button>
+        </template>
+      </nav>
+    </Transition>
   </header>
 </template>
+
+<style scoped>
+@reference '~/assets/css/main.css';
+
+.mobile-navigation {
+  @apply absolute top-full left-0 grid h-[calc(100dvh-var(--spacing-header))] w-full auto-rows-min overflow-y-auto bg-white text-center;
+
+  > * { @apply border-b border-line pt-3.5 pb-2.75 text-label font-medium; }
+}
+
+/* 選單從頁首下緣往下展開。 */
+.menu-enter-active, .menu-leave-active { transition: clip-path 300ms ease-out; }
+.menu-enter-from, .menu-leave-to { clip-path: inset(0 0 100%); }
+.menu-enter-to, .menu-leave-from { clip-path: inset(0); }
+</style>

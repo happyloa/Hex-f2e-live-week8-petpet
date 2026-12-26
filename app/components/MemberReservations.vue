@@ -30,7 +30,7 @@ function save(reservation: Reservation) {
       <NuxtLink to="/services" class="ml-2 text-action underline">預約服務</NuxtLink>
     </p>
     <ul v-else class="mt-8 grid gap-4">
-      <li v-for="reservation in reservations" :key="reservation.id" class="rounded-ui border border-field p-5">
+      <li v-for="reservation in reservations" :key="reservation.id" class="rounded-ui border border-line p-5">
         <h3 class="text-label font-bold">{{ reservation.sitter }}・{{ reservation.service }}</h3>
         <p class="mt-2">{{ reservation.pet }}（{{ reservation.count }} 隻）</p>
         <form v-if="editing === reservation.id" class="mt-3 grid gap-3" @submit.prevent="save(reservation)">

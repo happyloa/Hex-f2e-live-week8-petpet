@@ -203,7 +203,7 @@ useSeoMeta({
 
     <section aria-labelledby="faq-heading">
       <h2 id="faq-heading" class="text-subheading font-bold">常見問題</h2>
-      <div class="mt-3 divide-y divide-field border-y border-field">
+      <div class="mt-3 divide-y divide-line border-y border-line">
         <details
           v-for="question in questions"
           :key="question.title"

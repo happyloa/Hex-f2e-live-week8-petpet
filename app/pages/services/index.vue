@@ -40,29 +40,37 @@ useHead({ title: computed(() => service.value.name) })
 </script>
 
 <template>
-  <section class="flex flex-col tablet:site-container tablet:min-h-[435px] tablet:flex-row-reverse tablet:items-center tablet:gap-gutter">
+  <section class="flex flex-col tablet:site-container tablet:min-h-[435px] tablet:flex-row-reverse tablet:items-center tablet:gap-gutter desktop:pt-1.5">
     <img :src="asset(service.id === 'boarding' ? 'homestay-1.png' : service.image)" alt=""
-      class="h-[352px] w-full bg-brand object-cover tablet:h-[315px] tablet:w-[57%] desktop:w-[65.77%]"
-      :class="{ 'object-[36%_center] tablet:object-center': service.id === 'boarding' }">
+      class="h-[352px] w-full bg-brand object-cover tablet:h-[315px] tablet:w-[56.5%] desktop:w-[65.77%]"
+      :class="{ 'object-[36%_center]': service.id === 'boarding' }">
     <div class="site-container py-3 text-center tablet:w-auto tablet:flex-1 tablet:py-0 tablet:text-left">
       <h1 class="text-subheading font-bold tablet:text-display">{{ service.name }}</h1>
-      <p class="mt-1 text-label font-medium tablet:mt-2 tablet:text-lead tablet:font-bold">給您的毛孩最舒適的環境</p>
+      <p class="mt-1 text-label font-medium tablet:mt-2 tablet:text-lead tablet:font-bold desktop:mt-4">給您的毛孩最舒適的環境</p>
     </div>
   </section>
   <ServiceFilters v-model:pet="pet" v-model:city="city" v-model:start="start" v-model:end="end" />
-  <FeaturedSitters :title="'本月熱門' + service.short" :sitters="featuredResults" :booking="booking" all-services class="mt-16 desktop:mt-section" />
-  <section aria-label="寵物保姆搜尋結果" class="site-container py-10 tablet:py-[60px] desktop:py-section">
-    <ul v-if="visibleSitters.length" class="grid grid-cols-2 gap-x-4 gap-y-5 tablet:grid-cols-3 tablet:gap-x-gutter desktop:grid-cols-4 desktop:gap-y-8">
+  <FeaturedSitters :title="'本月熱門' + service.short" :sitters="featuredResults" :booking="booking" all-services class="mt-15 desktop:mt-section" />
+  <section aria-label="寵物保姆搜尋結果" class="site-container pt-section pb-15 desktop:pb-section">
+    <ul v-if="visibleSitters.length" class="grid grid-cols-2 gap-x-[15px] gap-y-3 tablet:grid-cols-3 tablet:gap-x-gutter tablet:gap-y-5 desktop:grid-cols-4 desktop:gap-y-8">
       <li v-for="sitter in visibleSitters" :key="sitter.id">
         <SitterCard :sitter="sitter" :booking="booking" class="h-full" />
       </li>
     </ul>
     <p v-else class="rounded-ui bg-panel px-6 py-12 text-center" role="status">目前沒有符合篩選條件的保姆，請試試其他品種或地區。</p>
-    <nav v-if="pages > 1" class="mt-5 flex justify-end" aria-label="搜尋結果頁面">
-      <button type="button" aria-label="上一頁" :disabled="page === 1" class="h-control-small w-10 rounded-l-ui border border-field disabled:opacity-50" @click="page--">«</button>
+    <nav v-if="pages > 1" class="pagination mt-5 flex justify-end pl-px font-latin" aria-label="搜尋結果頁面">
+      <button type="button" aria-label="上一頁" :disabled="page === 1" class="rounded-l-ui text-[17px]" @click="page--">«</button>
       <button v-for="number in pages" :key="number" type="button" :aria-current="page === number ? 'page' : undefined"
-        class="h-control-small w-10 border-y border-r border-field aria-[current=page]:bg-panel aria-[current=page]:font-bold" @click="page = number">{{ number }}</button>
-      <button type="button" aria-label="下一頁" :disabled="page === pages" class="h-control-small w-10 rounded-r-ui border-y border-r border-field disabled:opacity-50" @click="page++">»</button>
+        @click="page = number">{{ number }}</button>
+      <button type="button" aria-label="下一頁" :disabled="page === pages" class="rounded-r-ui text-[17px]" @click="page++">»</button>
     </nav>
   </section>
 </template>
+
+<style scoped>
+@reference '~/assets/css/main.css';
+
+.pagination button {
+  @apply -ml-px h-control-small w-10 border border-line bg-white transition-colors enabled:hover:bg-brand-soft disabled:text-ink/50 aria-[current=page]:bg-brand-soft;
+}
+</style>

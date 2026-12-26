@@ -49,16 +49,17 @@ const ariaLabels = computed(() => ({
   --dp-primary-color: var(--color-action);
   --dp-border-color: var(--color-field);
   --dp-border-color-focus: var(--color-action);
-  --dp-menu-border-color: var(--color-field);
+  --dp-menu-border-color: var(--color-line);
   --dp-border-radius: var(--radius-ui);
   --dp-cell-border-radius: var(--radius-ui);
 }
 
 .petpet-date :deep(.dp--input) {
   height: var(--spacing-control);
-  padding: 0 28px 0 12px;
-  color: var(--color-muted);
-  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4m8-4v4'/%3E%3C/svg%3E") right 9px center no-repeat;
+  padding: 0 24px 0 15px;
+  color: var(--color-field-text);
+  font-family: var(--font-latin);
+  background: white var(--caret) right 11px center / 6px 10px no-repeat;
 }
 
 .petpet-date :deep(.dp--input:disabled) {

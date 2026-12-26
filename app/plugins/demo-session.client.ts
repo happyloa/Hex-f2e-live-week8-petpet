@@ -21,7 +21,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   const { isSignedIn } = useMember()
   const { reservations } = useBooking()
 
-  nuxtApp.hook('app:mounted', () => {
+  // 等頁面水合完成再還原狀態，避免與伺服器輸出的畫面不一致。
+  nuxtApp.hooks.hookOnce('app:suspense:resolve', () => {
     try {
       if (localStorage.getItem(demoLoginStorageKey) === 'true') isSignedIn.value = true
     } catch { /* The demo still works when browser storage is unavailable. */ }

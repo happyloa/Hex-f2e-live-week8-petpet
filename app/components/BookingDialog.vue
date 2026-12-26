@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { demoReservationDates } from '~/composables/useBooking'
-import { asset, services, type PetId, type ServiceId } from '~/data/petpet'
+import { asset, services, type PetId, type ServiceId, type Sitter } from '~/data/petpet'
 
 const { ready, selection, save, close } = useBooking()
 const { isSignedIn } = useMember()
+const route = useRoute()
 const dialog = ref<HTMLDialogElement>()
+// 關閉後保留內容，讓淡出動畫播完。
+const sitter = ref<Sitter>()
 const step = ref(0)
 const bookingFieldsPending = ref(false)
 const service = ref<ServiceId>('boarding')
@@ -16,8 +19,12 @@ const age = ref(1)
 const contact = ref({ petName: '', ownerName: '', email: '', phone: '' })
 const stepTitle = computed(() => ['預約項目', '預約資料', '付款資訊', '預約成功!'][step.value])
 let opener: HTMLElement | null = null
+let pressedOnBackdrop = false
 
 onMounted(() => { ready.value = true })
+
+// 瀏覽器上一頁會換掉背後的頁面，預約視窗一併關閉。
+watch(() => route.fullPath, close)
 
 watch(selection, async (booking) => {
   if (!booking) {
@@ -27,6 +34,7 @@ watch(selection, async (booking) => {
   }
   opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
   step.value = 0
+  sitter.value = booking.sitter
   service.value = booking.service
   start.value = booking.start
   end.value = booking.end
@@ -49,9 +57,9 @@ function next() {
     step.value++
     return
   }
-  if (!selection.value) return
+  if (!sitter.value) return
   save({
-    sitter: selection.value.sitter.name,
+    sitter: sitter.value.name,
     service: services.find(item => item.id === service.value)?.short ?? '寄宿',
     start: start.value,
     end: end.value,
@@ -60,6 +68,19 @@ function next() {
   })
   contact.value = { petName: '', ownerName: '', email: '', phone: '' }
   step.value = 3
+}
+
+// 在視窗與背景之間拖曳後放開也會觸發 click，按下與放開都在背景才關閉。
+function trackPress(event: PointerEvent) {
+  pressedOnBackdrop = event.target === dialog.value
+}
+
+function trackRelease(event: PointerEvent) {
+  if (event.target !== dialog.value) pressedOnBackdrop = false
+}
+
+function closeFromBackdrop() {
+  if (pressedOnBackdrop) close()
 }
 
 function goBack() {
@@ -76,33 +97,33 @@ async function goToMember() {
 
 <template>
   <dialog ref="dialog" class="booking-dialog" aria-labelledby="booking-heading" :data-step="step" @cancel.prevent="close"
-    @click.self="close">
-    <div v-if="selection" class="booking-frame relative w-full rounded-ui bg-panel shadow-card">
-      <button type="button" class="booking-close absolute top-2 right-2 grid size-8 place-items-center rounded-ui text-muted hover:bg-field"
+    @pointerdown="trackPress" @pointerup="trackRelease" @click.self="closeFromBackdrop">
+    <div v-if="sitter" class="booking-frame relative mx-auto w-full rounded-ui bg-panel shadow-card">
+      <button type="button" class="booking-close absolute top-2 right-2 grid size-8 place-items-center rounded-ui text-muted transition-colors hover:bg-line"
         aria-label="關閉預約" @click="close"><AppIcon name="close" class="size-5" /></button>
-      <div v-if="step === 3" class="grid min-h-[inherit] place-content-center px-6 py-12 text-center">
-        <AppIcon name="pets" class="mx-auto size-16 text-brand" />
-        <h2 id="booking-heading" tabindex="-1" class="mt-4 text-lead font-bold">{{ stepTitle }}</h2>
-        <p class="mt-3">您可以在會員頁找到您的預約資料並修改或取消預約。</p>
-        <button type="button" class="button button-primary mx-auto mt-9 w-full max-w-[350px] text-label" @click="goToMember">前往會員頁</button>
+      <div v-if="step === 3" class="booking-step grid min-h-[inherit] place-content-center p-6 text-center">
+        <AppIcon name="pets" class="mx-auto size-20 text-brand" />
+        <h2 id="booking-heading" tabindex="-1" class="mt-3 text-lead font-bold">{{ stepTitle }}</h2>
+        <p class="mt-3 text-left tablet:text-center">您可以在會員頁找到您的預約資料並修改或取消預約。</p>
+        <button type="button" class="button button-primary mx-auto mt-4 w-full text-label tablet:mt-10 tablet:max-w-[330px] desktop:max-w-[350px]" @click="goToMember">前往會員頁</button>
       </div>
       <form v-else class="booking-form" @submit.prevent="next">
         <BookingProgress :current="step" class="booking-progress" />
-        <h2 id="booking-heading" tabindex="-1" class="booking-heading text-lead font-bold">{{ stepTitle }}</h2>
-        <aside class="booking-sitter flex items-center gap-3 tablet:gap-gutter desktop:block">
-          <img :src="asset(selection.sitter.image)" alt="" class="size-[100px] rounded-ui object-cover tablet:size-[150px] desktop:h-auto desktop:w-full desktop:aspect-square">
+        <h2 id="booking-heading" :key="step" tabindex="-1" class="booking-heading booking-step text-lead font-bold desktop:pl-0.5">{{ stepTitle }}</h2>
+        <aside class="booking-sitter flex gap-3 tablet:items-center tablet:gap-gutter desktop:block">
+          <img :src="asset(sitter.image)" alt="" class="size-[100px] shrink-0 rounded-ui object-cover tablet:h-[151px] tablet:w-[150px] desktop:size-[282px]">
           <div class="min-w-0 desktop:mt-2">
-            <p class="flex flex-wrap items-center gap-x-2 text-label font-bold">{{ selection.sitter.name }} <StarRating class="text-lead" /></p>
-            <p class="mt-1 flex items-start gap-2">
-              <AppIcon name="place" class="size-5 text-action" />
-              {{ selection.sitter.city }}{{ selection.sitter.id === 'good-home' ? '苓雅區、新興區、前鎮區' : '' }}
+            <p class="flex flex-wrap items-center gap-x-2 text-label font-bold max-tablet:leading-7">{{ sitter.name }} <StarRating /></p>
+            <p class="flex items-start gap-[5px] tablet:mt-2 tablet:gap-2 tablet:font-medium">
+              <AppIcon name="place" class="text-action" />
+              {{ sitter.city }}{{ sitter.districts }}
             </p>
           </div>
         </aside>
-        <div class="booking-fields">
+        <div :key="step" class="booking-fields booking-step">
           <Suspense v-if="step === 0" @pending="bookingFieldsPending = true" @resolve="bookingFieldsPending = false">
             <LazyBookingServiceFields v-model:service="service" v-model:start="start" v-model:end="end"
-              v-model:count="count" v-model:pet="pet" v-model:age="age" :sitter="selection.sitter" />
+              v-model:count="count" v-model:pet="pet" v-model:age="age" :sitter="sitter" />
             <template #fallback>
               <p role="status" class="py-4 text-muted">預約選項載入中…</p>
             </template>
@@ -110,12 +131,9 @@ async function goToMember() {
           <BookingContactFields v-else-if="step === 1" v-model="contact" />
           <BookingPaymentFields v-else />
         </div>
-        <div class="booking-actions grid content-end gap-2 text-center tablet:ml-auto desktop:relative desktop:w-full">
-          <button v-if="step > 0" type="button" class="min-h-8 text-action-text hover:underline desktop:absolute desktop:inset-x-0 desktop:bottom-full desktop:mb-2" @click="goBack">返回</button>
-          <button v-else type="button" class="min-h-8 text-action-text hover:underline tablet:hidden" @click="close">返回</button>
-          <button class="button button-primary w-full text-label disabled:opacity-60" :disabled="step === 0 && bookingFieldsPending">
-            {{ step === 2 ? '確認預約' : '下一步' }}
-          </button>
+        <div class="booking-actions">
+          <button type="button" class="text-action-text hover:underline" :class="{ 'tablet:hidden': step === 0 }" @click="goBack">返回</button>
+          <button class="button button-primary text-label disabled:opacity-60" :disabled="step === 0 && bookingFieldsPending">下一步</button>
         </div>
       </form>
     </div>
@@ -123,72 +141,85 @@ async function goToMember() {
 </template>
 
 <style scoped>
+@reference '~/assets/css/main.css';
+
 .booking-dialog {
   position: fixed;
-  inset: 62px 0 0;
+  inset: var(--spacing-header) 0 0;
   width: 100%;
-  height: calc(100% - 62px);
+  height: calc(100% - var(--spacing-header));
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: 16px 15px;
+  padding: min(40px, 5dvh) 15px 16px;
   color: var(--color-ink);
   background: transparent;
+  opacity: 0;
 }
-.booking-dialog[open] { display: grid; align-content: safe center; justify-items: center; overflow: auto; }
-.booking-dialog::backdrop { background: linear-gradient(transparent 62px, var(--color-overlay) 62px); }
-.booking-frame { max-width: 690px; min-height: min(670px, calc(100dvh - 94px)); }
-.booking-dialog[open] .booking-frame { animation: dialog-enter 180ms ease; }
+.booking-dialog, .booking-dialog::backdrop {
+  transition: opacity 300ms ease-out, display 300ms allow-discrete, overlay 300ms allow-discrete;
+}
+.booking-dialog[open] { overflow: auto; opacity: 1; }
+.booking-dialog::backdrop { background: linear-gradient(transparent var(--spacing-header), var(--color-overlay) var(--spacing-header)); opacity: 0; }
+.booking-dialog[open]::backdrop { opacity: 1; }
+@starting-style {
+  .booking-dialog[open], .booking-dialog[open]::backdrop { opacity: 0; }
+}
+
+.booking-frame { min-height: min(670px, calc(95dvh - var(--spacing-header) - 16px)); }
 .booking-form {
   display: grid;
   min-height: inherit;
-  grid-template-areas: 'progress' 'heading' 'sitter' 'fields' 'actions';
-  grid-template-rows: auto auto auto 1fr auto;
-  gap: 12px;
-  padding: 20px 24px;
+  grid-template: 'progress' 'heading' 'sitter' 'fields' 1fr 'actions' / minmax(0, 1fr);
+  padding: 19px 24px;
 }
-.booking-heading { grid-area: heading; }
+.booking-heading { grid-area: heading; margin-top: 12px; }
 .booking-progress { grid-area: progress; }
-.booking-sitter { grid-area: sitter; }
-.booking-fields { grid-area: fields; margin-block: 8px 4px; }
-.booking-actions { grid-area: actions; }
+.booking-sitter { grid-area: sitter; margin-top: 12px; }
+.booking-fields { grid-area: fields; margin-top: 24px; }
+.booking-actions { display: grid; grid-area: actions; gap: 12px; margin-top: 11px; }
+.booking-step { animation: step-enter 300ms ease-out; }
+
 @media (width < 48rem) {
   /* 手機版進度條在最上方，關閉鈕移到標題列右側，避免壓到「付款資訊」。 */
-  .booking-dialog:not([data-step='3']) .booking-close { top: 68px; }
+  .booking-dialog:not([data-step='3']) .booking-close { top: 62px; }
 }
-@media (width >= 48rem) {
-  .booking-dialog { inset-block-start: 64px; height: calc(100% - 64px); }
-  .booking-dialog::backdrop { background: linear-gradient(transparent 64px, var(--color-overlay) 64px); }
-  .booking-frame { min-height: min(840px, calc(100dvh - 110px)); }
+
+@variant tablet {
+  .booking-dialog { padding-top: min(61px, 7.5dvh); }
+  .booking-frame { max-width: 690px; min-height: min(839px, calc(92.5dvh - var(--spacing-header) - 16px)); }
   .booking-form {
-    grid-template-areas: 'heading' 'sitter' 'fields' 'progress' 'actions';
-    grid-template-rows: auto auto 1fr auto auto;
-    gap: 18px;
+    grid-template: 'heading' 'sitter' 'fields' 1fr 'progress' 'actions' / minmax(0, 1fr);
     padding: 60px 60px 48px;
   }
+  .booking-heading { margin-top: 0; }
+  .booking-progress { margin-top: 24px; }
+  .booking-sitter { margin-top: 24px; }
+  .booking-fields { margin-top: 20px; }
+  .booking-actions { grid-auto-flow: column; justify-content: end; align-items: center; gap: 30px; margin-top: 36px; }
+  .booking-actions .button { width: 270px; }
 }
+
 @media (48rem <= width < 64rem) {
   .booking-dialog[data-step='2'] .booking-sitter { display: none; }
-  .booking-dialog[data-step='2'] .booking-form {
-    grid-template-areas: 'heading' 'fields' 'progress' 'actions';
-    grid-template-rows: auto 1fr auto auto;
-  }
-  .booking-actions { grid-auto-flow: column; align-items: center; gap: 30px; margin-block-start: 14px; }
-  .booking-actions .button-primary { width: 270px; }
+  .booking-dialog[data-step='2'] .booking-fields { margin-top: 36px; }
 }
-@media (width >= 64rem) {
-  .booking-dialog { padding-bottom: 52px; }
-  .booking-frame { max-width: 920px; min-height: min(580px, calc(100dvh - 95px)); }
+
+@variant desktop {
+  .booking-frame { max-width: 920px; min-height: 580px; }
   .booking-form {
-    grid-template-areas: 'heading sitter' 'fields sitter' 'progress actions';
-    grid-template-columns: minmax(0, 1fr) 282px;
-    grid-template-rows: auto 1fr auto;
-    gap: 20px 28px;
-    padding: 60px 30px 48px;
+    grid-template: 'heading sitter' 'fields sitter' 1fr 'progress sitter' / minmax(0, 1fr) 284px;
+    column-gap: 28px;
+    padding: 60px 28px 48px 30px;
   }
+  .booking-sitter { margin-top: 0; }
+  .booking-fields { margin-top: 30px; }
+  .booking-progress { align-self: end; margin-bottom: 8px; }
+  .booking-actions { grid-area: sitter; grid-auto-flow: row; align-self: end; justify-content: stretch; justify-items: center; gap: 16px; margin-top: 0; }
+  .booking-actions .button { width: 100%; }
 }
-@keyframes dialog-enter {
+
+@keyframes step-enter {
   from { opacity: 0; }
-  to { opacity: 1; }
 }
 </style>

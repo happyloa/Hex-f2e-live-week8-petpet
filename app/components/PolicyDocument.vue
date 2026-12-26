@@ -43,7 +43,7 @@ defineProps<{
 
     <article class="max-w-[46rem]" :aria-label="title">
       <section v-for="section in sections" :id="section.id" :key="section.id" tabindex="-1"
-        class="scroll-mt-20 border-b border-field py-6 first:pt-0">
+        class="scroll-mt-20 border-b border-line py-6 first:pt-0">
         <h2 class="text-label font-bold tablet:text-lead">{{ section.title }}</h2>
         <div class="mt-2 space-y-2 leading-relaxed">
           <p v-for="paragraph in section.paragraphs" :key="paragraph">{{ paragraph }}</p>

@@ -26,13 +26,13 @@ function save() {
   <section>
     <div class="flex items-center gap-2">
       <h1 class="text-heading font-bold">會員資料</h1>
-      <button type="button" aria-label="編輯會員資料" :aria-expanded="isEditing" @click="edit">
-        <AppIcon name="edit" class="size-5" />
+      <button type="button" aria-label="編輯會員資料" :aria-expanded="isEditing" class="transition-colors hover:text-action" @click="edit">
+        <AppIcon name="edit" class="block" />
       </button>
     </div>
-    <div class="mt-9 flex items-center tablet:mt-7 gap-4">
-      <img :src="asset('person-5.png')" alt="" width="96" height="96" class="size-[76px] rounded-full tablet:size-24">
-      <p class="text-label font-medium">{{ profile.name }}</p>
+    <div class="mt-10 flex items-center gap-4 tablet:mt-[30px]">
+      <img :src="asset('person-5.png')" alt="" width="95" height="95" class="size-[75px] rounded-full tablet:size-[95px]">
+      <p class="font-latin text-label font-medium">{{ profile.name }}</p>
     </div>
     <form v-if="isEditing" class="mt-7 grid max-w-sm gap-3" @submit.prevent="save">
       <label class="grid gap-1">姓名<input v-model.trim="draft.name" class="field field-small" required></label>
@@ -45,9 +45,9 @@ function save() {
         <button class="button button-primary">儲存</button>
       </div>
     </form>
-    <dl v-else class="mt-8 grid grid-cols-[auto_1fr] gap-x-6 gap-y-5 desktop:gap-x-8">
+    <dl v-else class="mt-9 grid grid-cols-[auto_1fr] gap-x-[26px] gap-y-5 tablet:gap-x-14 desktop:gap-x-[31px]">
       <template v-for="field in fields" :key="field.key">
-        <dt class="text-form">{{ field.label }}</dt>
+        <dt class="text-black">{{ field.label }}</dt>
         <dd>{{ profile[field.key] }}</dd>
       </template>
     </dl>

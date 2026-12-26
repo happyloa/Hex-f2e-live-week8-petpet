@@ -27,23 +27,23 @@ function enterDemo() {
     <div class="login-inner site-container">
       <div class="login-content">
         <h1 class="text-heading font-bold">登入</h1>
-        <form class="mt-7 text-form tablet:mt-[60px]" aria-describedby="demo-login-note" @submit.prevent="enterDemo">
-          <label class="grid gap-1">電子信箱
-            <input v-model="email" type="email" required placeholder="example@gmail.com" autocomplete="off" class="field text-label">
+        <form class="mt-6 text-form tablet:mt-15" aria-describedby="demo-login-note" @submit.prevent="enterDemo">
+          <label class="grid gap-2">電子信箱
+            <input v-model="email" type="email" required placeholder="example@gmail.com" autocomplete="off" class="field font-latin text-label placeholder:font-light">
           </label>
-          <label class="mt-4 grid gap-1">密碼
-            <input v-model="password" type="password" required placeholder="請輸入密碼" autocomplete="off" class="field text-label">
+          <label class="mt-4 grid gap-2">密碼
+            <input v-model="password" type="password" required placeholder="請輸入密碼" autocomplete="off" class="field font-latin text-label placeholder:font-light">
           </label>
           <!-- XD 無忘記密碼畫板，連結至預留頁面。 -->
           <NuxtLink to="/info/password" class="mt-1 block text-sm text-muted hover:underline">忘記密碼</NuxtLink>
           <label class="mt-4 flex items-center gap-1.5">
-            <input v-model="remember" type="checkbox" class="size-4 accent-action">
+            <input v-model="remember" type="checkbox" class="size-[15px] accent-action">
             記住我的帳號
           </label>
-          <div class="mt-6 grid gap-3 desktop:grid-cols-2 desktop:gap-2">
+          <div class="mt-7 grid gap-3 desktop:grid-cols-2 desktop:gap-2">
             <button v-for="provider in ['Facebook', 'Google']" :key="provider" type="button"
-              class="button gap-3 border border-field text-muted hover:bg-panel" @click="enterDemo">
-              <img :src="asset(provider.toLowerCase() + '.svg')" alt="" width="24" height="24">{{ provider }}
+              class="button border border-field bg-white font-latin text-muted hover:bg-panel" @click="enterDemo">
+              <img :src="asset(provider.toLowerCase() + '.svg')" alt="" width="40" height="40">{{ provider }}
             </button>
           </div>
           <button class="button button-primary mt-10 w-full text-label desktop:w-[255px]">登入</button>
@@ -57,12 +57,14 @@ function enterDemo() {
 </template>
 
 <style scoped>
-.login-inner { padding-block: 58px 32px; }
-@media (width >= 48rem) {
+@reference '~/assets/css/main.css';
+
+.login-inner { padding-block: 60px 32px; }
+@variant tablet {
   .login-inner { padding-top: 176px; }
   .login-content { max-width: 450px; margin-inline: auto; }
 }
-@media (width >= 64rem) {
+@variant desktop {
   .login-picture { position: absolute; inset: 0 auto 0 0; width: calc(50% - 110px); }
   .login-inner { display: flex; min-height: 736px; justify-content: flex-end; padding-top: 112px; }
   .login-content { width: calc(100% - 475px); max-width: none; margin: 0; }

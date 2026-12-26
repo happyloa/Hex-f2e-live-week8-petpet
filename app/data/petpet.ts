@@ -16,6 +16,7 @@ export interface Sitter {
   image: string
   services: [ServiceId, ...ServiceId[]]
   city: string
+  districts?: string
   pets: [PetId, ...PetId[]]
   avatar?: string
   reviews?: number
@@ -34,14 +35,25 @@ export const featuredSitters: Sitter[] = [
 
 export const sitters: Sitter[] = [
   { id: 'pet-house', name: '寵屋屋', image: 'homestay-2.webp', services: ['boarding', 'grooming', 'home-care'], city: '高雄市', pets: ['cat', 'dog'] },
-  { id: 'good-home', name: '毛孩好家', image: 'homestay-3.webp', services: ['boarding', 'grooming', 'home-care'], city: '高雄市', pets: ['cat', 'dog'], reviews: 30, orders: 52 },
+  { id: 'good-home', name: '毛孩好家', image: 'homestay-3.webp', services: ['boarding', 'grooming', 'home-care'], city: '高雄市', districts: '苓雅區、新興區、前鎮區', pets: ['cat', 'dog'], reviews: 30, orders: 52 },
   { id: 'cat-butler', name: '妖貓X僕SS', image: 'homestay-4.webp', services: ['boarding', 'grooming'], city: '高雄市', pets: ['cat'] },
   { id: 'cat-first', name: '貓是主我是僕', image: 'homestay-5.webp', services: ['boarding', 'grooming', 'home-care'], city: '高雄市', pets: ['cat'] },
-  { id: 'paw-team', name: '汪汪隊', image: 'homestay-6.webp', services: ['boarding', 'home-care', 'training', 'walking'], city: '高雄市', pets: ['cat', 'dog'] },
+  { id: 'paw-team', name: '汪汪隊', image: 'homestay-6.webp', services: ['boarding', 'home-care', 'training'], city: '高雄市', pets: ['cat', 'dog'] },
   { id: 'mimi', name: '卯咪', image: 'homestay-7.webp', services: ['boarding', 'training'], city: '高雄市', pets: ['cat'] },
   { id: 'cats-and-dogs', name: '貓狗大戰', image: 'index-2.webp', services: ['boarding', 'grooming', 'home-care'], city: '高雄市', pets: ['cat', 'dog'] },
   { id: 'pet-and-home', name: '萌寵底家', image: 'homestay-8.webp', services: ['boarding', 'home-care'], city: '高雄市', pets: ['cat'] },
   ...featuredSitters,
+  { id: 'harbor-paws', name: '港都毛毛窩', image: 'index-5.webp', services: ['boarding', 'grooming'], city: '高雄市', pets: ['cat', 'dog'] },
+  { id: 'walk-buddy', name: '散步夥伴', image: 'index-8.webp', services: ['boarding', 'walking'], city: '高雄市', pets: ['cat', 'dog'] },
+  { id: 'sunny-paws', name: '陽光腳掌', image: 'homestay-6.webp', services: ['boarding', 'home-care', 'walking'], city: '高雄市', pets: ['cat', 'dog'] },
+  { id: 'cat-corner', name: '喵喵角落', image: 'homestay-2.webp', services: ['boarding', 'home-care'], city: '高雄市', pets: ['cat'] },
+  { id: 'bath-time', name: '泡泡時光', image: 'index-6.webp', services: ['boarding', 'grooming'], city: '高雄市', pets: ['cat', 'dog'] },
+  { id: 'good-manners', name: '好規矩學堂', image: 'index-3.webp', services: ['boarding', 'training'], city: '高雄市', pets: ['cat', 'dog'] },
+  { id: 'night-owl', name: '夜貓子保姆', image: 'homestay-7.webp', services: ['boarding', 'home-care'], city: '高雄市', pets: ['cat'] },
+  { id: 'window-seat', name: '窗邊的貓', image: 'homestay-8.webp', services: ['boarding', 'grooming'], city: '高雄市', pets: ['cat'] },
+  { id: 'old-town-pets', name: '府城毛孩屋', image: 'index-5.webp', services: ['boarding', 'grooming', 'home-care'], city: '臺南市', pets: ['cat', 'dog'] },
+  { id: 'park-walkers', name: '綠園道散步隊', image: 'index-8.webp', services: ['boarding', 'training', 'walking'], city: '臺中市', pets: ['cat', 'dog'] },
+  { id: 'city-cats', name: '巷口貓旅', image: 'homestay-5.webp', services: ['boarding', 'grooming', 'home-care'], city: '臺北市', pets: ['cat', 'dog'] },
 ]
 
 export function serviceSummary(sitter: Sitter, compact = false) {

@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts">
 const paths = {
   menu: 'M3 18.01h18V16H3zM3 13h18v-2H3zm0-7v2h18V6z',
   close: 'm6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z',
@@ -16,6 +16,10 @@ const paths = {
   edit: 'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z',
 }
 
+export const iconNames = Object.keys(paths) as (keyof typeof paths)[]
+</script>
+
+<script setup lang="ts">
 defineProps<{ name: keyof typeof paths }>()
 </script>
 

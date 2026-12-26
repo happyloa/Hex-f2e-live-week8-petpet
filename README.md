@@ -2,7 +2,7 @@
 
 六角學院切版直播班第八週作業。PETPET 是寵物服務的示範網站，可以搜尋寄宿、美容、到府照顧等服務，查看保姆介紹並試用預約流程。
 
-[線上展示](https://hex-petpet.piafyoyo06.workers.dev/) · [Adobe XD 設計稿](https://xd.adobe.com/view/2c355bc0-1368-4995-b20d-9882992c75b0-7966/screen/69b72d39-0e8e-4849-96a2-617108c70de1/) · [課程素材](https://github.com/hexschool/2022-web-layout-training/tree/main/week8-petpet)
+[線上展示](https://hex-petpet.piafyoyo06.workers.dev/) · [Adobe XD 設計稿](https://xd.adobe.com/view/2c355bc0-1368-4995-b20d-9882992c75b0-7966/screen/69b72d39-0e8e-4849-96a2-617108c70de1/) · [課程素材](https://github.com/hexschool/2022-web-layout-training/tree/main/week8-petpet) · [UI Kit](https://hex-petpet.piafyoyo06.workers.dev/ui-kit)
 
 ## 功能特色
 
@@ -38,6 +38,7 @@
 | `/info/register`、`/info/password` | 註冊與忘記密碼的說明（設計稿外補做） |
 | `/info/history`、`/info/sitter-account` | 歷史預約與切換保姆帳號的說明（設計稿外補做） |
 | `/info/taxi`、`/info/app` | 寵物計程車與 APP 下載的說明（設計稿外補做） |
+| `/ui-kit` | 色票、字型、圖示、共用元件和設計資源（設計稿外補做） |
 | 其他網址 | 404 與錯誤頁（設計稿外補做） |
 
 建議的試用順序：首頁搜尋 → 選擇保姆 → 立刻預約 → 會員中心的預約查詢。

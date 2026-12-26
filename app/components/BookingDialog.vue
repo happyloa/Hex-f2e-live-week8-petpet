@@ -145,8 +145,9 @@ async function goToMember() {
 
 .booking-dialog {
   position: fixed;
-  inset: var(--spacing-header) 0 0;
-  width: 100%;
+  inset: var(--spacing-header) auto 0 0;
+  /* 頁面捲軸在淡出時就會回來。寬度含捲軸，視窗自己的捲軸也一直保留，才不會跟著位移。 */
+  width: 100vw;
   height: calc(100% - var(--spacing-header));
   max-width: none;
   max-height: none;
@@ -154,12 +155,13 @@ async function goToMember() {
   padding: min(40px, 5dvh) 15px 16px;
   color: var(--color-ink);
   background: transparent;
+  overflow-y: scroll;
   opacity: 0;
 }
 .booking-dialog, .booking-dialog::backdrop {
   transition: opacity 300ms ease-out, display 300ms allow-discrete, overlay 300ms allow-discrete;
 }
-.booking-dialog[open] { overflow: auto; opacity: 1; }
+.booking-dialog[open] { opacity: 1; }
 .booking-dialog::backdrop { background: linear-gradient(transparent var(--spacing-header), var(--color-overlay) var(--spacing-header)); opacity: 0; }
 .booking-dialog[open]::backdrop { opacity: 1; }
 @starting-style {

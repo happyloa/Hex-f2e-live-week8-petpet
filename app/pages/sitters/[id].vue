@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { services, sitters } from '~/data/petpet'
+import { serviceSummary, services, sitters } from '~/data/petpet'
 
 const route = useRoute()
 const { ready, open } = useBooking()
@@ -14,6 +14,7 @@ const related = computed(() => {
   const ids = ['pet-house', 'paw-team', 'pet-and-home', 'cat-butler', 'mimi', 'cat-first']
   return ids.filter(id => id !== sitter.value?.id).map(id => sitters.find(item => item.id === id)!)
 })
+const relatedInCity = computed(() => related.value.every(item => item.city === sitter.value?.city))
 const details = [
   { title: '關於', body: '家中有5隻貓寶貝，對貓咪有瘋狂的熱愛 。\n目前已經照顧超過30位狗狗貓咪朋友！對於我來說，能夠與你們相遇都是緣分！' },
   { title: '經歷', body: '曾接手過數次奶貓，照顧後送養成功，目前都是健健康康的毛孩。' },
@@ -23,7 +24,10 @@ const details = [
   { title: '服務地區', body: '高雄市' },
 ]
 
-useHead({ title: computed(() => sitter.value?.name ?? '寵物保姆') })
+useSeoMeta({
+  title: () => sitter.value?.name,
+  description: () => sitter.value && `${sitter.value.name}是${sitter.value.city}的 PETPET 保姆，提供${serviceSummary(sitter.value)}。查看服務內容並試用線上預約流程。`,
+})
 </script>
 
 <template>
@@ -36,7 +40,7 @@ useHead({ title: computed(() => sitter.value?.name ?? '寵物保姆') })
           <StarRating />
         </div>
         <p class="mt-4 text-label font-medium desktop:text-lead desktop:font-bold">給予毛孩最舒適的環境是我們的職責！</p>
-        <p class="mt-3 font-medium desktop:mt-2">已提供 {{ sitter.orders ?? 0 }} 筆服務、並獲得 {{ sitter.reviews ?? 0 }} 個評價</p>
+        <p v-if="sitter.orders" class="mt-3 font-medium desktop:mt-2">已提供 {{ sitter.orders }} 筆服務、並獲得 {{ sitter.reviews }} 個評價</p>
         <div class="mt-7 desktop:mt-15">
           <h2 class="text-label font-bold">服務內容</h2>
           <ul v-if="isGoodHome" class="mt-3 space-y-2 font-medium desktop:mt-4">
@@ -71,10 +75,11 @@ useHead({ title: computed(() => sitter.value?.name ?? '寵物保姆') })
       </section>
       <SitterReviews v-if="isGoodHome" :total="sitter.reviews ?? 0" />
       <section>
-        <h2 class="text-subheading font-bold">
+        <h2 v-if="relatedInCity" class="text-subheading font-bold">
           其他 <NuxtLink :to="{ path: '/services', query: { city: sitter.city } }" class="text-action underline">{{ sitter.city }}</NuxtLink>{{ ' ' }}
           <NuxtLink to="/services" class="text-action underline">寄宿</NuxtLink> 的<span class="inline-block">寵物保姆</span>
         </h2>
+        <h2 v-else class="text-subheading font-bold">其他地區的寵物保姆</h2>
         <ul v-reveal class="mt-6 grid grid-cols-2 gap-x-[15px] gap-y-3 tablet:grid-cols-3 tablet:gap-x-gutter tablet:gap-y-4 desktop:gap-x-1.5 desktop:gap-y-2">
           <li v-for="item in related" :key="item.id">
             <SitterCard :sitter="item" compact class="h-full" />

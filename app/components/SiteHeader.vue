@@ -66,7 +66,7 @@ function closeMenu() {
             <NuxtLink to="/member?tab=reservations#reservations" :class="{ 'bg-panel': route.query.tab === 'reservations' }">預約查詢</NuxtLink>
             <!-- XD 未提供歷史預約畫板。 -->
             <NuxtLink to="/info/history">歷史預約</NuxtLink>
-            <!-- XD 僅提供切換保姆帳號入口，使用預留頁面。 -->
+            <!-- XD 僅提供切換保姆帳號入口，連結至說明頁面。 -->
             <NuxtLink to="/info/sitter-account" class="mt-[5px] border-t border-black/13 pt-2 text-action">切換保姆帳號</NuxtLink>
             <button type="button" class="w-full text-left" @click="signOut">登出</button>
           </div>

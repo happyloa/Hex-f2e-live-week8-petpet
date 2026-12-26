@@ -3,6 +3,7 @@ import { asset } from '~/data/petpet'
 
 const { profile } = useMember()
 const isEditing = ref(false)
+const editButton = ref<HTMLButtonElement>()
 const draft = reactive({ ...profile.value })
 const fields = [
   { key: 'email', label: '電子信箱', type: 'email' },
@@ -16,9 +17,14 @@ function edit() {
   isEditing.value = true
 }
 
+function closeForm() {
+  isEditing.value = false
+  editButton.value?.focus()
+}
+
 function save() {
   profile.value = { ...draft }
-  isEditing.value = false
+  closeForm()
 }
 </script>
 
@@ -26,7 +32,7 @@ function save() {
   <section>
     <div class="flex items-center gap-2">
       <h1 class="text-heading font-bold">會員資料</h1>
-      <button type="button" aria-label="編輯會員資料" :aria-expanded="isEditing" class="transition-colors hover:text-action" @click="edit">
+      <button ref="editButton" type="button" aria-label="編輯會員資料" :aria-expanded="isEditing" class="transition-colors hover:text-action" @click="edit">
         <AppIcon name="edit" class="block" />
       </button>
     </div>
@@ -41,7 +47,7 @@ function save() {
         <input v-model.trim="draft[field.key]" :type="field.type" class="field field-small" required>
       </label>
       <div class="grid grid-cols-2 gap-4">
-        <button type="button" class="button button-outline" @click="isEditing = false">取消</button>
+        <button type="button" class="button button-outline" @click="closeForm">取消</button>
         <button class="button button-primary">儲存</button>
       </div>
     </form>

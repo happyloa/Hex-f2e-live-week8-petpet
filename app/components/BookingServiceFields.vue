@@ -21,9 +21,9 @@ watch(dateStart, (start) => {
   <div class="text-form">
     <fieldset class="desktop:pt-0.5 desktop:pl-0.5">
       <legend class="sr-only">預約服務</legend>
-      <div class="grid grid-cols-4 gap-1 tablet:grid-cols-[repeat(4,8rem)] tablet:gap-3">
+      <div class="@container grid grid-cols-4 gap-1 tablet:grid-cols-[repeat(4,8rem)] tablet:gap-3">
         <label v-for="item in options" :key="item.id"
-          class="relative flex min-h-18 cursor-pointer flex-col items-center justify-center rounded-ui border-3 border-transparent bg-white text-center text-[min(1rem,4.27vw)] leading-normal text-muted shadow-card transition-colors not-has-[:disabled]:hover:text-ink has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60 has-[:checked]:border-action has-[:checked]:text-ink has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-action tablet:min-h-32 tablet:text-label">
+          class="relative flex min-h-18 cursor-pointer flex-col items-center justify-center rounded-ui border-3 border-transparent bg-white text-center text-[min(1rem,5.39cqi)] leading-normal text-muted shadow-card transition-colors not-has-[:disabled]:hover:text-ink has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60 has-[:checked]:border-action has-[:checked]:text-ink has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-action tablet:min-h-32 tablet:text-label">
           <input v-model="service" type="radio" name="booking-service" :value="item.id" :disabled="!sitter.services.includes(item.id)" class="peer sr-only">
           <AppIcon :name="item.icon" class="size-6 peer-checked:text-brand tablet:size-12" />
           <!-- 手機每行固定四個字，「寵物行為訓練」折成兩行。 -->

@@ -11,6 +11,7 @@ const city = ref(queryFilter(route.query.city, '高雄市'))
 const start = ref(demoReservationDates.start)
 const end = ref(demoReservationDates.end)
 const page = ref(1)
+const resultsSection = ref<HTMLElement>()
 // XD 平板版一頁 3 欄 × 3 列，桌機與手機為 8 張。
 const pageSize = ref(8)
 let tabletViewport: MediaQueryList | undefined
@@ -29,6 +30,12 @@ watch(() => route.query, (query) => {
 })
 watch([service, pet, city, pageSize], () => { page.value = 1 })
 
+function clearFilters() {
+  pet.value = ''
+  city.value = ''
+  resultsSection.value?.focus({ preventScroll: true })
+}
+
 onMounted(() => {
   tabletViewport = window.matchMedia('(48rem <= width < 64rem)')
   syncPageSize()
@@ -36,7 +43,10 @@ onMounted(() => {
 })
 onUnmounted(() => tabletViewport?.removeEventListener('change', syncPageSize))
 
-useHead({ title: computed(() => service.value.name) })
+useSeoMeta({
+  title: () => service.value.name,
+  description: () => `${service.value.name}：依品種和地區篩選 PETPET 保姆，並試用線上預約流程。`,
+})
 </script>
 
 <template>
@@ -51,13 +61,16 @@ useHead({ title: computed(() => service.value.name) })
   </section>
   <ServiceFilters v-model:pet="pet" v-model:city="city" v-model:start="start" v-model:end="end" />
   <FeaturedSitters :title="'本月熱門' + service.short" :sitters="featuredResults" :booking="booking" all-services class="mt-15 desktop:mt-section" />
-  <section aria-label="寵物保姆搜尋結果" class="site-container pt-section pb-15 desktop:pb-section">
+  <section ref="resultsSection" tabindex="-1" aria-label="寵物保姆搜尋結果" class="site-container pt-section pb-15 desktop:pb-section">
     <ul v-if="visibleSitters.length" class="grid grid-cols-2 gap-x-[15px] gap-y-3 tablet:grid-cols-3 tablet:gap-x-gutter tablet:gap-y-5 desktop:grid-cols-4 desktop:gap-y-8">
       <li v-for="sitter in visibleSitters" :key="sitter.id">
         <SitterCard :sitter="sitter" :booking="booking" class="h-full" />
       </li>
     </ul>
-    <p v-else class="rounded-ui bg-panel px-6 py-12 text-center" role="status">目前沒有符合篩選條件的保姆，請試試其他品種或地區。</p>
+    <div v-else class="rounded-ui bg-panel px-6 py-12 text-center">
+      <p role="status">目前沒有符合篩選條件的保姆，請試試其他品種或地區。</p>
+      <button type="button" class="button button-primary mt-5 px-6" @click="clearFilters">顯示全部品種和地區</button>
+    </div>
     <nav v-if="pages > 1" class="pagination mt-5 flex justify-end pl-px font-latin" aria-label="搜尋結果頁面">
       <button type="button" aria-label="上一頁" :disabled="page === 1" class="rounded-l-ui text-[17px]" @click="page--">«</button>
       <button v-for="number in pages" :key="number" type="button" :aria-current="page === number ? 'page' : undefined"

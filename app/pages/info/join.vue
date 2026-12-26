@@ -112,7 +112,7 @@ useSeoMeta({
       id="sitter-services-heading"
       class="text-subheading font-bold desktop:text-heading"
     >
-      你可以提供哪些服務？
+      可以先從這些服務開始
     </h2>
     <ul
       class="mt-5 grid gap-5 tablet:grid-cols-3 desktop:mt-7 desktop:gap-gutter"
@@ -180,7 +180,7 @@ useSeoMeta({
       class="scroll-mt-20 rounded-ui bg-brand-soft p-5 tablet:p-6 desktop:p-8"
       aria-labelledby="apply-heading"
     >
-      <h2 id="apply-heading" class="text-subheading font-bold">
+      <h2 id="apply-heading" class="text-subheading font-bold text-balance">
         聯繫 PETPET 申請加入
       </h2>
       <p class="mt-2 leading-relaxed">
@@ -199,6 +199,7 @@ useSeoMeta({
           class="font-latin text-action-text underline underline-offset-2"
         >{{ contactEmail }}</a>
       </p>
+      <p class="mt-1 text-sm">PETPET 是切版練習，信箱取自設計稿，寄出後不會收到回覆。</p>
     </section>
 
     <section aria-labelledby="faq-heading">

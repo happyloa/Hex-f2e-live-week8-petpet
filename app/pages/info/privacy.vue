@@ -39,14 +39,14 @@ const sections = [
     id: 'data-controls',
     title: '資料管理與聯絡',
     paragraphs: [
-      '登出會清除記住登入的設定、會員資料的編輯與示範預約紀錄。您也可在會員頁取消示範預約，或在瀏覽器設定中清除本網站的資料。若有隱私問題，或希望依適用法令查詢、更正或刪除個人資料，可透過下方信箱聯絡。',
+      '登出會清除記住登入的設定、會員資料的編輯與示範預約紀錄。您也可在會員頁取消示範預約，或在瀏覽器設定中清除本網站的資料。網站上的電話與信箱取自設計稿，不會有人回覆。若有隱私問題，可到 GitHub 專案提出，內容會公開，請勿填寫個人資料。',
     ],
-    link: { to: 'mailto:petpet@petmail.com', label: 'petpet@petmail.com' },
+    link: { to: 'https://github.com/happyloa/Hex-f2e-live-week8-petpet/issues', label: 'GitHub 專案的 Issues' },
   },
 ]
 </script>
 
 <template>
-  <PolicyDocument :title="title" :summary="summary" updated="2026-12-26" :sections="sections"
+  <PolicyDocument :title="title" :summary="summary" updated="2026-12-27" :sections="sections"
     :related="{ to: '/info/terms', label: '查看使用條款' }" />
 </template>

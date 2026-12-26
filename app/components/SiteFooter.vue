@@ -28,7 +28,7 @@ function requestHelp() {
           placeholder="example@gmail.com" class="field flex-1 rounded-r-none px-[11px] font-latin">
         <button class="button button-primary w-[calc((100%-15px)/2)] rounded-l-none border border-field tablet:w-40">送出</button>
       </form>
-      <p v-if="sent" class="mt-2" role="status">已完成表單示範。聯絡 PETPET 可使用下方電子郵件。</p>
+      <p v-if="sent" class="mt-2" role="status">已完成表單示範，輸入的電子信箱不會送出。</p>
     </div>
   </section>
   <footer class="site-container pt-[7px] pb-5 tablet:pt-15 tablet:pb-7">
@@ -56,7 +56,7 @@ function requestHelp() {
         <h2 class="text-label font-bold">加入我們</h2>
         <ul class="mt-9 space-y-6">
           <li><NuxtLink to="/info/join" class="hover:underline">成為寵物保姆</NuxtLink></li>
-          <!-- XD 只提供計程車與下載入口，使用預留頁面。 -->
+          <!-- XD 只提供計程車與下載入口，連結至說明頁面。 -->
           <li><NuxtLink to="/info/taxi" class="hover:underline">加入寵物計程車</NuxtLink></li>
           <li><NuxtLink to="/info/app" class="hover:underline">專屬 APP 下載</NuxtLink></li>
           <li><NuxtLink to="/info/terms" class="hover:underline">相關合約條款</NuxtLink></li>

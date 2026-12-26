@@ -30,7 +30,7 @@ const sections = [
     id: 'contact',
     title: '聯絡與加入',
     paragraphs: [
-      '頁尾的支援表單用於展示操作流程。保姆加入頁提供電子郵件範本，您可在自己的郵件應用程式檢查收件地址與內容，再自行決定是否寄出。',
+      '頁尾的支援表單用於展示操作流程。保姆加入頁提供電子郵件範本，您可在自己的郵件應用程式檢查收件地址與內容，再自行決定是否寄出。網站上的電話與信箱取自設計稿，不會有人回覆。',
     ],
     link: { to: '/info/join', label: '成為寵物保姆' },
   },
@@ -45,6 +45,6 @@ const sections = [
 </script>
 
 <template>
-  <PolicyDocument :title="title" :summary="summary" updated="2026-11-24" :sections="sections"
+  <PolicyDocument :title="title" :summary="summary" updated="2026-12-27" :sections="sections"
     :related="{ to: '/info/privacy', label: '查看隱私政策' }" />
 </template>

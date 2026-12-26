@@ -34,7 +34,7 @@ function enterDemo() {
           <label class="mt-4 grid gap-2">密碼
             <input v-model="password" type="password" required placeholder="請輸入密碼" autocomplete="off" class="field font-latin text-label placeholder:font-light">
           </label>
-          <!-- XD 無忘記密碼畫板，連結至預留頁面。 -->
+          <!-- XD 無忘記密碼畫板，連結至說明頁面。 -->
           <NuxtLink to="/info/password" class="mt-1 block text-sm text-muted hover:underline">忘記密碼</NuxtLink>
           <label class="mt-4 flex items-center gap-1.5">
             <input v-model="remember" type="checkbox" class="size-[15px] accent-action">
@@ -48,7 +48,7 @@ function enterDemo() {
           </div>
           <button class="button button-primary mt-10 w-full text-label desktop:w-[255px]">登入</button>
         </form>
-        <!-- XD 無註冊畫板，連結至預留頁面。 -->
+        <!-- XD 無註冊畫板，連結至說明頁面。 -->
         <NuxtLink to="/info/register" class="mt-2 inline-block text-action hover:underline">還沒註冊嗎？</NuxtLink>
         <p id="demo-login-note" class="sr-only">切版作業示範，請使用測試資料。</p>
       </div>

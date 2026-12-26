@@ -76,6 +76,8 @@
   html:has(.booking-dialog[open], #mobile-navigation) {
     overflow: hidden;
     padding-right: var(--scrollbar-width);
+    /* 補上的內距沿用捲軸軌道的顏色，滿版區塊右側才不會露出白邊。 */
+    background-color: var(--color-brand-soft);
   }
   button { @apply cursor-pointer; }
   button:disabled { @apply cursor-default; }
